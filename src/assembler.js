@@ -87,6 +87,38 @@ function analyze(lines, origin) {
             if (!text) continue;
         }
 
+        // Analiza directivas de precompilacion.
+        const directiveMatch = text.match(/^\.([a-z]+)\s+(.+)$/i);
+        if(directiveMatch) {
+            let dir = directiveMatch[1]; 
+            switch (dir.toUpperCase()) {
+                case "ORG":
+                    const num = parseNumber(directiveMatch[2]);
+                    if (num === null) {
+                        instructions.push({lineno, src, err: `Argumento de directiva inválido`});
+                        continue;
+                    }
+                    address =  num;                 
+                    continue;
+                case "BYTE":
+                    console.log(text, " ", directiveMatch);
+                    const data = directiveMatch[2].trim().split(/,\s*/).map(parseNumber);
+                    console.log("Hizo match ", data);
+                    if (data.some(n => n === null)){
+                        instructions.push({lineno, src, err: `Argumento de directiva inválido`});
+                        continue;
+                    }
+
+                    instructions.push({lineno, src, address, directive: true, asm: data});
+                    address += data.length;               
+                    continue;
+                default:
+                    instructions.push({lineno, src, err: `Directiva inválida: ${dir}`});
+                    continue;
+            }
+        }
+
+
         const instruction = analyzeInstruction(lineno, src, text);
 
         if (!instruction.err) {
@@ -275,6 +307,7 @@ function encodeOperand({mode, operand, address}, labels) {
 function encode(instructions, labels) {
 
     return instructions.map((instruction) => {
+        if (instruction.directive) return instruction;
 
         const {lineno, src, nme, rawargs, mode, opcode, address, label, err} = instruction;
 

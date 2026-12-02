@@ -13,6 +13,7 @@ import "prism-code-editor/prism/languages/asm6502";
 // --- Tu app ---
 import { assemble } from "./assembler.js";
 import { renderAssemblyTable } from "./assembly-table.js";   // tus módulos reales
+import { Memory } from "./memory.js";
 
 import { registerSW } from "virtual:pwa-register";
 
@@ -46,9 +47,8 @@ const output = document.getElementById("output");
 const errorslist = document.getElementById("errors");
 
 document.getElementById("assemble").addEventListener("click", () => {
+  // Ensambla el código.
   const { result, errors } = assemble(editor.value);
-
-  output.replaceChildren(renderAssemblyTable(result));
 
   // Las líneas con error no salen en la tabla: se listan aparte
   errorslist.replaceChildren(
@@ -62,4 +62,20 @@ document.getElementById("assemble").addEventListener("click", () => {
         return li;
       })
   );
+
+  if (errors.length > 0) { return; }
+
+    
+  const memory = Memory();
+  result.map(line => {
+    memory.load(line.address, line.asm);
+    // Aquí guardarla en un mapa del simulador.
+  });
+
+  console.log(memory.printPage(0x06));
+
+  console.log(memory.printPage(0x07));
+
+  output.replaceChildren(renderAssemblyTable(result.filter(m => !m.directive)));
+  
 });
