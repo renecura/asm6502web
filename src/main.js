@@ -14,6 +14,8 @@ import "prism-code-editor/prism/languages/asm6502";
 import { assemble } from "./assembler.js";
 import { renderAssemblyTable } from "./assembly-table.js";   // tus módulos reales
 import { Memory } from "./memory.js";
+import { flowchart } from './flowchart.js';
+
 
 import { registerSW } from "virtual:pwa-register";
 
@@ -45,10 +47,13 @@ INY $45 ; Modo ZP no válido para INY',
 
 const output = document.getElementById("output");
 const errorslist = document.getElementById("errors");
+const flow = document.getElementById("flowchart");
 
 document.getElementById("assemble").addEventListener("click", () => {
   // Ensambla el código.
   const { result, errors } = assemble(editor.value);
+
+  console.log("Result:" + JSON.stringify(result));
 
   // Las líneas con error no salen en la tabla: se listan aparte
   errorslist.replaceChildren(
@@ -74,8 +79,12 @@ document.getElementById("assemble").addEventListener("click", () => {
 
   console.log(memory.printPage(0x06));
 
-  console.log(memory.printPage(0x07));
+  //console.log(memory.printPage(0x07));
 
   output.replaceChildren(renderAssemblyTable(result.filter(m => !m.directive)));
+
   
+  flow.innerHTML = flowchart(result);
+
+
 });
