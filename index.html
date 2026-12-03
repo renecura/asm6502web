@@ -18,7 +18,16 @@
 
     <div id="editor" style="height: 300px;"></div> 
 
-    <button id="assemble" type="button">Ensamblar</button>
+    <button id="assemble" type="button" class="buttonera">Ensamblar</button>
+    <button id="show-flow" type="button" class="buttonera">Diagrama</button>
+
+    <dialog id="flow-dialog">
+    <header>
+        <strong>Diagrama de flujo</strong>
+        <button id="close-flow" aria-label="Cerrar">✕</button>
+    </header>
+    <div id="flow-body"></div>
+    </dialog>
 
     <ul id="errors"></ul>
     <div id="output"></div>

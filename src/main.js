@@ -49,6 +49,11 @@ const output = document.getElementById("output");
 const errorslist = document.getElementById("errors");
 const flow = document.getElementById("flowchart");
 
+const dlg  = document.getElementById('flow-dialog');
+const flow_body = document.getElementById('flow-body');
+const flow_show = document.getElementById('show-flow');
+const flow_close = document.getElementById('close-flow');
+
 document.getElementById("assemble").addEventListener("click", () => {
   // Ensambla el código.
   const { result, errors } = assemble(editor.value);
@@ -85,6 +90,17 @@ document.getElementById("assemble").addEventListener("click", () => {
 
   
   flow.innerHTML = flowchart(result);
+
+
+  flow_show.addEventListener("click", () => {
+    flow_body.innerHTML = flowchart(result);   // se genera al abrir, con los datos actuales
+    dlg.showModal();
+  });
+
+  flow_close.addEventListener("click", () => dlg.close());
+
+  // click en el fondo (fuera del contenido) cierra
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 
 });

@@ -107,7 +107,7 @@ h1::after {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
 } */
 
-#assemble {
+.buttonera {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -125,17 +125,17 @@ h1::after {
     transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
-#assemble:hover {
+.buttonera:hover {
     background: var(--accent-hover);
     transform: translateY(-1px);
 }
 
-#assemble:active {
+.buttonera:active {
     transform: translateY(0);
     box-shadow: none;
 }
 
-#assemble:focus-visible {
+.buttonera:focus-visible {
     outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
     outline-offset: 3px;
 }
@@ -347,3 +347,23 @@ h1::after {
         animation-iteration-count: 1 !important;
     }
 }
+
+#flow-dialog {
+  padding: 0;
+  border: 1px solid #8884;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;            /* el scroll lo maneja #flow-body */
+}
+#flow-dialog[open] { display: flex; flex-direction: column; }
+#flow-dialog::backdrop { background: #0008; }
+
+#flow-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #8884;
+}
+#flow-body { overflow: auto; padding: 8px 16px; }
